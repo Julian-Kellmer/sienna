@@ -4,6 +4,7 @@ import BrandsMarquee from '../components/Reusables/BrandsMarquee'
 import { CardNumber } from '../components/Reusables/CardNumeber'
 import { Associates } from './Asociates'
 import ContactButton from '../components/Reusables/ContactButton'
+import { PROYECTOS_REALIZADOS } from '../utils/site'
 
 const Metrics = () => {
   return (
@@ -52,7 +53,7 @@ const Metrics = () => {
       <div className='flex flex-col md:flex-row md:flex-wrap gap-6 justify-end md:px-16 px-6'>
         <CardNumber
           title='Producción'
-          number={78}
+          number={PROYECTOS_REALIZADOS}
           description='Proyectos realizados'
           animationDelay='0.6s'
           suffix=','

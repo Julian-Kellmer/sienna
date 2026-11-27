@@ -1,11 +1,25 @@
 import ContactButton from '../components/Reusables/ContactButton'
-import { PLAZO_FABRICACION, PLAZO_MONTAJE, SHOWROOM } from '../utils/site'
+import {
+  PLAZO_FABRICACION,
+  PLAZO_MONTAJE,
+  PRENSA,
+  PROYECTOS_REALIZADOS,
+  SHOWROOM,
+  ZONAS,
+} from '../utils/site'
 
 export const metadata = {
   title: 'Nosotros: quiénes somos y cómo trabajamos',
   description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina. Fabricación en ${PLAZO_FABRICACION}, montaje en ${PLAZO_MONTAJE} y precio cerrado desde la firma. Showroom en ${SHOWROOM.localidad}.`,
   alternates: { canonical: '/nosotros' },
 }
+
+const numeros = [
+  { valor: PROYECTOS_REALIZADOS, texto: 'proyectos realizados' },
+  { valor: '40', texto: 'personas en el equipo' },
+  { valor: '2021', texto: 'año en que empezamos' },
+  { valor: ZONAS.length, texto: 'provincias con obras' },
+]
 
 const comoTrabajamos = [
   {
@@ -55,6 +69,23 @@ export default function Nosotros() {
 
         <section className='flex flex-col gap-6'>
           <h2 className='text-2xl md:text-3xl font-bold text-primary'>
+            Sienna en números
+          </h2>
+          <dl className='grid grid-cols-2 md:grid-cols-4 gap-6'>
+            {numeros.map((n) => (
+              <div
+                key={n.texto}
+                className='border border-dashed border-primary/40 p-6 flex flex-col gap-1'>
+                <dt className='sr-only'>{n.texto}</dt>
+                <dd className='text-4xl font-bold text-primary'>{n.valor}</dd>
+                <dd className='font-Gotham-light text-primary/80'>{n.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className='flex flex-col gap-6'>
+          <h2 className='text-2xl md:text-3xl font-bold text-primary'>
             Cómo trabajamos
           </h2>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
@@ -71,6 +102,29 @@ export default function Nosotros() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className='flex flex-col gap-4 max-w-3xl'>
+          <h2 className='text-2xl md:text-3xl font-bold text-primary'>
+            Clientes y prensa
+          </h2>
+          <p className='font-Gotham-light text-primary/80 leading-relaxed'>
+            Entre nuestras obras están la sala VIP de Aeropuertos Argentina y el
+            Yakisugi Lodge, en Bariloche. Nuestro trabajo salió en:
+          </p>
+          <ul className='font-Gotham-light text-primary/80 leading-relaxed list-disc pl-5'>
+            {PRENSA.map((nota) => (
+              <li key={nota.medio}>
+                <a
+                  href={nota.url}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='underline hover:text-primary'>
+                  {nota.medio}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className='flex flex-col gap-4 max-w-3xl'>

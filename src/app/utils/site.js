@@ -9,6 +9,27 @@ export const SITE_NAME = 'Sienna Modular'
 export const PLAZO_FABRICACION = '60 a 90 días'
 export const PLAZO_MONTAJE = 'unos 5 días'
 
+export const PROYECTOS_REALIZADOS = 78
+
+export const PRENSA = [
+  {
+    medio: 'Diario Río Negro',
+    url: 'https://www.rionegro.com.ar/propiedades/empezaron-a-construir-casas-en-buenos-aires-y-hoy-las-trasladan-en-camion-a-la-patagonia-en-90-dias/',
+  },
+  {
+    medio: 'Baires Post',
+    url: 'https://bairespost.com/casas-modulares-en-la-patagonia-una-empresa-fabrica-viviendas-en-buenos-aires-y-las-instala-en-pocos-dias/',
+  },
+  {
+    medio: 'Contexto Tucumán',
+    url: 'https://www.contextotucuman.com/nota/427068/delivery-de-casas-las-casas-modulares-que-construyen-en-buenos-aires-y-a-los-90-dias-te-las-llevan-en-un-camion.html',
+  },
+  {
+    medio: 'Identidad Correntina',
+    url: 'https://www.identidadcorrentina.com.ar/noticia/44745_casas-modulares-cmo-son-y-cunto-cuestan-los-modelos-premium.htm',
+  },
+]
+
 export const WHATSAPP_PHONE = '5491161182622'
 export const CALENDLY_URL = 'https://calendly.com/siennamodular/30min'
 
