@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import Image from 'next/image'
-import Header from '@/app/components/Header'
 import { MessageCircle } from 'lucide-react'
 import { cld } from '@/app/utils/cloudinary'
 import { whatsappUrl } from '@/app/utils/attribution'
@@ -47,7 +46,6 @@ export default function ProyectoIndividual({ proyecto }) {
 
   return (
     <>
-      <Header />
       <section
         ref={containerRef}
         className='bg-secondary'>

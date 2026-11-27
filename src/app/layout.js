@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import LoadingPage from './sections/LoadingPage'
 import AttributionTracker from './components/AttributionTracker'
+import StructuredData from './components/StructuredData'
 import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
         sizes='<generated>'
       />
       <body className={` ${inter.variable}  antialiased relative `}>
+        <StructuredData />
         <AttributionTracker />
         <Header />
         {children}
