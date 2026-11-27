@@ -2,7 +2,7 @@ const info = [
   {
     title: 'Entrega en tiempo garantizado',
     subtitle:
-      'Promedio de finalización y entrega de proyectos en tan solo 60 días, gracias a un proceso industrial optimizado y controlado.',
+      'Fabricación de cada proyecto en 60 a 90 días y montaje en obra en unos 5 días, gracias a un proceso industrial optimizado y controlado.',
     icon: '/icons/time.svg',
     image: '/bestShowcases/60L.png',
   },

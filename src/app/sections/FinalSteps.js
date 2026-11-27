@@ -65,10 +65,10 @@ const FinalSteps = () => {
       <div className='layout-wrap'>
         <div className='layout-grid'>
           <div className='col-span-4 md:col-span-10'>
-            <h1 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
+            <h2 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
               Un proceso claro para <br />
               <span className='text-primary/75'>desarrollar tu proyecto</span>
-            </h1>
+            </h2>
           </div>
         </div>
       </div>

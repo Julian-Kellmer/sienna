@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -21,7 +21,15 @@ const RollingNumber = ({
   // Ensure number is converted to string and split into digits
   const finalDigits = number.toString().padStart(1, '0').split('').map(Number)
 
+  // Antes de montar se muestra el número final en texto plano: así el HTML
+  // que leen Google y las IA tiene el valor real y no la tira de dígitos 0-9.
+  const [animated, setAnimated] = useState(false)
   useEffect(() => {
+    setAnimated(true)
+  }, [])
+
+  useEffect(() => {
+    if (!animated) return
     // Create ScrollTrigger instance
     const scrollTriggers = []
 
@@ -61,7 +69,21 @@ const RollingNumber = ({
         if (trigger) trigger.kill()
       })
     }
-  }, [number, finalDigits, duration, delay])
+  }, [animated, number, finalDigits, duration, delay])
+
+  if (!animated) {
+    return (
+      <div
+        ref={containerRef}
+        className={`flex items-center ${containerClassName}`}>
+        <span
+          className={`flex items-center tracking-tight ${itemHeightClassName} ${textClassName}`}>
+          {number}
+        </span>
+        {suffix && <span className={`${textClassName} ml-1`}>{suffix}</span>}
+      </div>
+    )
+  }
 
   return (
     <div

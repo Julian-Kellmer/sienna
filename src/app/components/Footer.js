@@ -5,6 +5,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ContactButton from '../components/Reusables/ContactButton'
 import BrochureButton from '../components/Reusables/BrochureButton'
+import { CALENDLY_URL } from '../utils/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -13,26 +14,18 @@ const Footer = () => {
 
   const columns = [
     {
-      title: 'Productos',
+      title: 'Sienna',
       links: [
-        { label: 'Modulos', href: '#' },
-        { label: 'Brochure', href: '#' },
-        { label: 'Galeria', href: '#' },
-        { label: 'Para desarrolladores', href: '#' },
-      ],
-    },
-    {
-      title: 'Nosotros',
-      links: [
-        { label: 'Compañia', href: '#' },
-        { label: 'Beneficios', href: '#' },
+        { label: 'Nosotros', href: '/nosotros' },
+        { label: 'Zonas de entrega', href: '/zonas-de-entrega' },
+        { label: 'Proyectos', href: '/#proyectos' },
       ],
     },
     {
       title: 'Conoce más',
       links: [
-        { label: 'Contacto', href: '#contact' },
-        { label: 'Agendar reunión', href: 'https://calendly.com/' },
+        { label: 'Contacto', href: '/#contact' },
+        { label: 'Agendar reunión', href: CALENDLY_URL },
       ],
     },
     {
@@ -51,6 +44,7 @@ const Footer = () => {
   return (
     <footer
       ref={footerRef}
+      id='contact'
       className='bg-secondary text-black py-16'>
       <div className='layout-wrap'>
         <div className='layout-grid gap-y-12 md:gap-y-0'>
@@ -86,7 +80,7 @@ const Footer = () => {
           {/* Columna Derecha: Enlaces y Botones */}
           <div className='col-span-full md:col-span-8 flex flex-col justify-between  h-full'>
             {/* Grid de Enlaces */}
-            <div className='grid grid-cols-2 sm:grid-cols-4 gap-8 mb-12 md:mb-0'>
+            <div className='grid grid-cols-2 sm:grid-cols-3 gap-8 mb-12 md:mb-10'>
               {columns.map((section, idx) => (
                 <div key={idx}>
                   <h4 className='text-sm font-bold text-black uppercase mb-4 flex justify-center items-center tracking-wider'>

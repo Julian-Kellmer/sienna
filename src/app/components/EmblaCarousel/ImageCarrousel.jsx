@@ -82,7 +82,7 @@ const ImageCarousel = ({ images }) => {
             <div className='relative overflow-hidden shadow-lg transition-all duration-500 '>
               <img
                 src={image}
-                alt='imagenes del proyecto tanto interiores como exteriores'
+                alt={`Casa modular Sienna, foto ${i + 1}`}
                 className='w-full h-[65vh] object-cover transition-transform duration-700 group-hover:scale-105'
                 style={{
                   width: `auto`,

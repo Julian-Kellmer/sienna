@@ -1,5 +1,7 @@
 'use client'
 import React from 'react'
+import { calendlyUtm, whatsappUrl } from '../../utils/attribution'
+import { CALENDLY_URL, WHATSAPP_PHONE } from '../../utils/site'
 
 const ContactButton = ({ text, className = '', light = true, calendly }) => {
   // When light=true: secondary colors (for dark backgrounds)
@@ -47,15 +49,20 @@ const ContactButton = ({ text, className = '', light = true, calendly }) => {
       e.preventDefault()
       if (typeof window !== 'undefined' && window.Calendly) {
         window.Calendly.initPopupWidget({
-          url: 'https://calendly.com/siennamodular/30min',
+          url: CALENDLY_URL,
+          utm: calendlyUtm(),
         })
+      } else {
+        window.open(CALENDLY_URL, '_blank')
       }
     } else {
-      const phone = '+5491161182622'
-      const message = encodeURIComponent(
-        'Hola, Me gusataria recibir mas informarcion de SIENNA MODULAR.',
+      window.open(
+        whatsappUrl(
+          WHATSAPP_PHONE,
+          'Hola, me gustaría recibir más información de SIENNA MODULAR.',
+        ),
+        '_blank',
       )
-      window.open(`https://wa.me/${phone}?text=${message}`, '_blank')
     }
   }
 

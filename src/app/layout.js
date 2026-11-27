@@ -3,7 +3,13 @@ import './globals.css'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import LoadingPage from './sections/LoadingPage'
-import { icons } from 'lucide-react'
+import AttributionTracker from './components/AttributionTracker'
+import {
+  PLAZO_FABRICACION,
+  PLAZO_MONTAJE,
+  SITE_NAME,
+  SITE_URL,
+} from './utils/site'
 
 const inter = Inter({ 
   variable: '--font-inter',
@@ -11,8 +17,19 @@ const inter = Inter({
 })
 
 export const metadata = {
-  title: 'Sienna Arquitectura Modular | Casas Modernas en Argentina',
-  description: 'Constructora de Modulos ',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Casas modulares en Argentina | Sienna Modular',
+    template: '%s | Sienna Modular',
+  },
+  description: `Diseñamos y fabricamos casas modulares premium en nuestra planta y las instalamos en todo el país. Fabricación en ${PLAZO_FABRICACION}, montaje en obra en ${PLAZO_MONTAJE} y precio cerrado desde la firma.`,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'es_AR',
+    siteName: SITE_NAME,
+    url: SITE_URL,
+  },
   icons: { icon: './LogoConFondo.svg' },
 }
 
@@ -26,6 +43,7 @@ export default function RootLayout({ children }) {
         sizes='<generated>'
       />
       <body className={` ${inter.variable}  antialiased relative `}>
+        <AttributionTracker />
         <Header />
         {children}
         <Footer />

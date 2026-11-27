@@ -59,11 +59,10 @@ const Header = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href='/'
-                    onClick={(e) => handleNavScroll(e, 'nosotros')}>
-                    Nosotros
-                  </Link>
+                  <Link href='/nosotros'>Nosotros</Link>
+                </li>
+                <li>
+                  <Link href='/zonas-de-entrega'>Zonas de entrega</Link>
                 </li>
                 <li>
                   <Link
@@ -136,12 +135,16 @@ const Header = () => {
                   </li>
                   <li>
                     <Link
-                      href='#nosotros'
-                      onClick={(e) => {
-                        handleNavScroll(e, 'nosotros')
-                        setMenuOpen(false)
-                      }}>
+                      href='/nosotros'
+                      onClick={() => setMenuOpen(false)}>
                       Sobre nosotros
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href='/zonas-de-entrega'
+                      onClick={() => setMenuOpen(false)}>
+                      Zonas de entrega
                     </Link>
                   </li>
                   <li>

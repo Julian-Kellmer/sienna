@@ -7,6 +7,8 @@ import Image from 'next/image'
 import Header from '@/app/components/Header'
 import { MessageCircle } from 'lucide-react'
 import { cld } from '@/app/utils/cloudinary'
+import { whatsappUrl } from '@/app/utils/attribution'
+import { WHATSAPP_PHONE } from '@/app/utils/site'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -31,10 +33,17 @@ export default function ProyectoIndividual({ proyecto }) {
     return () => ctx.revert()
   }, [])
 
-  const whatsappMessage = `Hola! Estoy interesado en el Modelo SIENNA ${proyecto.nombre} (${proyecto.m2}m²). Me gustaría recibir más información.`
-  const whatsappLink = `https://wa.me/+5491161182622?text=${encodeURIComponent(
+  const whatsappMessage = `Hola! Estoy interesado en el Modelo SIENNA ${
+    proyecto.nombre
+  }${proyecto.m2 ? ` (${proyecto.m2} m²)` : ''}. Me gustaría recibir más información.`
+  const whatsappLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
     whatsappMessage,
   )}`
+  // El código de origen se agrega al hacer clic: depende del navegador.
+  const handleWhatsappClick = (e) => {
+    e.currentTarget.href = whatsappUrl(WHATSAPP_PHONE, whatsappMessage)
+  }
+  const altFoto = (n) => `Casa modular Sienna ${proyecto.nombre}, foto ${n}`
 
   return (
     <>
@@ -45,7 +54,7 @@ export default function ProyectoIndividual({ proyecto }) {
         {/* HERO SECTION */}
         <div className='relative h-screen w-full flex items-end'>
           <Image
-            alt={`Proyecto ${proyecto.nombre}`}
+            alt={`Casa modular Sienna ${proyecto.nombre}`}
             fill
             src={cld(proyecto.images?.[0], { w: 2200, crop: 'fill' })}
             className='object-cover'
@@ -142,7 +151,7 @@ export default function ProyectoIndividual({ proyecto }) {
           <div className='w-full py-8 md:py-16 fade-in'>
             <div className='relative w-full h-[50vh] md:h-[70vh]'>
               <Image
-                alt='Imagen del proyecto'
+                alt={altFoto(2)}
                 fill
                 src={cld(proyecto.images[1], { w: 2200, crop: 'fill' })}
                 className='object-cover'
@@ -158,7 +167,7 @@ export default function ProyectoIndividual({ proyecto }) {
             <div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 fade-in'>
               <div className='relative h-[40vh] md:h-[60vh]'>
                 <Image
-                  alt='Imagen del proyecto'
+                  alt={altFoto(3)}
                   fill
                   src={cld(proyecto.images[2], { w: 1600, crop: 'fill' })}
                   className='object-cover'
@@ -168,7 +177,7 @@ export default function ProyectoIndividual({ proyecto }) {
               </div>
               <div className='relative h-[40vh] md:h-[60vh]'>
                 <Image
-                  alt='Imagen del proyecto'
+                  alt={altFoto(4)}
                   fill
                   src={cld(proyecto.images[3], { w: 1600, crop: 'fill' })}
                   className='object-cover'
@@ -186,7 +195,7 @@ export default function ProyectoIndividual({ proyecto }) {
               <div className='col-span-4 md:col-span-7 fade-in'>
                 <div className='relative h-[50vh] md:h-[70vh]'>
                   <Image
-                    alt='Imagen del proyecto'
+                    alt={altFoto(5)}
                     fill
                     src={cld(proyecto.images[4], { w: 2000, crop: 'fill' })}
                     className='object-cover'
@@ -213,7 +222,7 @@ export default function ProyectoIndividual({ proyecto }) {
             <div className='grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 fade-in'>
               <div className='md:col-span-2 relative h-[45vh] md:h-[65vh]'>
                 <Image
-                  alt='Imagen del proyecto'
+                  alt={altFoto(6)}
                   fill
                   src={cld(proyecto.images[5], { w: 2200, crop: 'fill' })}
                   className='object-cover'
@@ -223,7 +232,7 @@ export default function ProyectoIndividual({ proyecto }) {
               </div>
               <div className='md:col-span-1 relative h-[45vh] md:h-[65vh]'>
                 <Image
-                  alt='Imagen del proyecto'
+                  alt={altFoto(7)}
                   fill
                   src={cld(proyecto.images[6], { w: 1400, crop: 'fill' })}
                   className='object-cover'
@@ -242,7 +251,7 @@ export default function ProyectoIndividual({ proyecto }) {
             <div className='layout-wrap'>
               <div className='relative w-full h-[50vh] md:h-[70vh]'>
                 <Image
-                  alt={`Imagen del proyecto ${index + 8}`}
+                  alt={altFoto(index + 8)}
                   fill
                   src={cld(image, { w: 2200, crop: 'fill' })}
                   className='object-cover'
@@ -267,6 +276,7 @@ export default function ProyectoIndividual({ proyecto }) {
               </p>
               <a
                 href={whatsappLink}
+                onClick={handleWhatsappClick}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-full font-Gotham-medium text-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl'>

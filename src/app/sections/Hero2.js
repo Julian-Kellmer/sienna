@@ -178,7 +178,7 @@ const Hero2 = () => {
                 src={src}
                 fill
                 priority
-                alt={`Slide ${index}`}
+                alt={`Casa modular Sienna, proyecto ${index + 1}`}
                 onLoad={() => handleImageLoad(index)}
                 className={` px-4 md:px-16 w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500 ${
                   loadedImages[index] ? 'opacity-100' : 'opacity-0'

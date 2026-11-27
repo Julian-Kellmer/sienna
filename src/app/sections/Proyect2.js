@@ -218,7 +218,7 @@ const Proyect2 = () => {
                         >
                           <Image
                             src={src}
-                            alt={`Proyecto ${project.id}`}
+                            alt={`Casa modular Sienna ${project.nombre || project.id}`}
                             fill
                             sizes="(max-width: 768px) 80vw, 320px"
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -299,7 +299,7 @@ const Proyect2 = () => {
                       >
                         <Image
                           src={src}
-                          alt={`Proyecto ${project.id}`}
+                          alt={`Casa modular Sienna ${project.nombre || project.id}`}
                           fill
                           sizes="(max-width: 1024px) 60vw, 520px"
                           className="object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"

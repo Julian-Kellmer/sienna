@@ -60,10 +60,10 @@ const WhyUs = () => {
           ref={leftColRef}
           className='col-span-4 md:col-start-2 md:col-span-5 flex flex-col justify-center relative'>
           <div className='flex flex-col gap-6 md:gap-8 pr-4 md:pr-12'>
-            <h1 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
+            <h2 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
               Por qué elegirnos es la <br />
               <span className='text-primary/75'> mejor opción</span>
-            </h1>
+            </h2>
             <p className='font-Gotham-light text-mobile-body text-primary/80'>
               En SIENNA nuestra prioridad siempre sos vos.
             </p>
