@@ -16,7 +16,7 @@ export const metadata = {
 }
 
 const numeros = [
-  { valor: `+${PROYECTOS_REALIZADOS}`, texto: 'proyectos realizados' },
+  { valor: PROYECTOS_REALIZADOS, texto: 'proyectos realizados' },
   { valor: '40', texto: 'personas en el equipo' },
   { valor: '2021', texto: 'año en que empezamos' },
   { valor: ZONAS.length, texto: 'provincias con obras' },
