@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import LoadingPage from './sections/LoadingPage'
 import AttributionTracker from './components/AttributionTracker'
 import StructuredData from './components/StructuredData'
+import OrigenModal from './components/OrigenModal'
 import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
@@ -50,6 +51,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <OrigenModal />
       </body>
     </html>
   )

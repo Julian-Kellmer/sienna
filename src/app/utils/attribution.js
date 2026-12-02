@@ -125,7 +125,55 @@ export const calendlyUtm = () => {
   }
 }
 
-export const whatsappUrl = (phone, message) => {
-  const text = `${message}\n\nRef: ${leadRef()}`
+// Opciones de "¿Cómo nos conociste?". Lo que elige la persona viaja en el
+// mensaje de WhatsApp y cuenta como origen declarado.
+export const ORIGENES = [
+  'Google',
+  'ChatGPT u otra IA',
+  'Instagram',
+  'TikTok',
+  'Prensa',
+  'Recomendación',
+  'Otro',
+]
+const ORIGEN_KEY = 'sienna_origen'
+const SIN_RESPUESTA = '__sin_respuesta__'
+
+export const getOrigen = () => {
+  try {
+    return window.localStorage.getItem(ORIGEN_KEY)
+  } catch {
+    return null
+  }
+}
+
+const setOrigen = (valor) => {
+  try {
+    window.localStorage.setItem(ORIGEN_KEY, valor)
+  } catch {
+    // Sin almacenamiento: se vuelve a preguntar la próxima vez.
+  }
+}
+
+export const whatsappUrl = (phone, message, origen) => {
+  const declarado = origen && origen !== SIN_RESPUESTA ? ` · Nos conoció por: ${origen}` : ''
+  const text = `${message}\n\nRef: ${leadRef()}${declarado}`
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+}
+
+// Abre WhatsApp. Si la persona todavía no dijo cómo nos conoció, primero
+// muestra la pregunta (OrigenModal); si ya respondió, va directo.
+export const openWhatsApp = (phone, message) => {
+  const origen = getOrigen()
+  if (origen || typeof window === 'undefined' || !window.__siennaOrigenModal) {
+    window.open(whatsappUrl(phone, message, origen), '_blank')
+    return
+  }
+  window.dispatchEvent(new CustomEvent('sienna:origen', { detail: { phone, message } }))
+}
+
+// La llama OrigenModal cuando la persona elige (o saltea) la respuesta.
+export const elegirOrigen = (phone, message, origen) => {
+  setOrigen(origen || SIN_RESPUESTA)
+  window.open(whatsappUrl(phone, message, origen), '_blank')
 }

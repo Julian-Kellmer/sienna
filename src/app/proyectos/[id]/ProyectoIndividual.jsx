@@ -6,7 +6,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger'
 import Image from 'next/image'
 import { MessageCircle } from 'lucide-react'
 import { cld } from '@/app/utils/cloudinary'
-import { whatsappUrl } from '@/app/utils/attribution'
+import { openWhatsApp } from '@/app/utils/attribution'
 import { WHATSAPP_PHONE } from '@/app/utils/site'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -38,9 +38,11 @@ export default function ProyectoIndividual({ proyecto }) {
   const whatsappLink = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
     whatsappMessage,
   )}`
-  // El código de origen se agrega al hacer clic: depende del navegador.
+  // Al hacer clic se pregunta cómo nos conoció (una sola vez) y se agrega
+  // el código de origen; el href queda como respaldo sin JavaScript.
   const handleWhatsappClick = (e) => {
-    e.currentTarget.href = whatsappUrl(WHATSAPP_PHONE, whatsappMessage)
+    e.preventDefault()
+    openWhatsApp(WHATSAPP_PHONE, whatsappMessage)
   }
   const altFoto = (n) => `Casa modular Sienna ${proyecto.nombre}, foto ${n}`
 

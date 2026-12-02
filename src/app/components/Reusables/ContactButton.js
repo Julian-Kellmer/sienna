@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { calendlyUtm, whatsappUrl } from '../../utils/attribution'
+import { calendlyUtm, openWhatsApp } from '../../utils/attribution'
 import { CALENDLY_URL, WHATSAPP_PHONE } from '../../utils/site'
 
 const ContactButton = ({ text, className = '', light = true, calendly }) => {
@@ -56,12 +56,9 @@ const ContactButton = ({ text, className = '', light = true, calendly }) => {
         window.open(CALENDLY_URL, '_blank')
       }
     } else {
-      window.open(
-        whatsappUrl(
-          WHATSAPP_PHONE,
-          'Hola, me gustaría recibir más información de SIENNA MODULAR.',
-        ),
-        '_blank',
+      openWhatsApp(
+        WHATSAPP_PHONE,
+        'Hola, me gustaría recibir más información de SIENNA MODULAR.',
       )
     }
   }
