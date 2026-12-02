@@ -1,6 +1,7 @@
 import {
   CALENDLY_URL,
   PLAZO_FABRICACION,
+  PROYECTOS_TEXTO,
   SHOWROOM,
   SITE_NAME,
   SITE_URL,
@@ -18,7 +19,7 @@ const data = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/LogoConFondo.svg`,
-      description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina. Fabricación en ${PLAZO_FABRICACION} y precio cerrado desde la firma.`,
+      description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina, con ${PROYECTOS_TEXTO} en ${ZONAS.length} provincias. Fabricación en ${PLAZO_FABRICACION} y precio cerrado desde la firma.`,
       email: 'info@siennamodular.com.ar',
       telephone: '+54 9 11 6118-2622',
       founder: [

@@ -3,17 +3,20 @@ import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
   PRENSA,
+  PROYECTOS_REALIZADOS,
+  PROYECTOS_TEXTO,
   SHOWROOM,
   ZONAS,
 } from '../utils/site'
 
 export const metadata = {
   title: 'Nosotros: quiénes somos y cómo trabajamos',
-  description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina. Fabricación en ${PLAZO_FABRICACION}, montaje en ${PLAZO_MONTAJE} y precio cerrado desde la firma. Showroom en ${SHOWROOM.localidad}.`,
+  description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina: ${PROYECTOS_TEXTO} en 4 provincias. Fabricación en ${PLAZO_FABRICACION}, montaje en ${PLAZO_MONTAJE} y precio cerrado desde la firma. Showroom en ${SHOWROOM.localidad}.`,
   alternates: { canonical: '/nosotros' },
 }
 
 const numeros = [
+  { valor: `+${PROYECTOS_REALIZADOS}`, texto: 'proyectos realizados' },
   { valor: '40', texto: 'personas en el equipo' },
   { valor: '2021', texto: 'año en que empezamos' },
   { valor: ZONAS.length, texto: 'provincias con obras' },
@@ -61,7 +64,8 @@ export default function Nosotros() {
           <p className='font-Gotham-light text-primary/80 leading-relaxed'>
             Sienna nació entre fines de 2021 y principios de 2022, fundada por
             Manuel Chomer y Juan Manuel Angelillo. Hoy somos un equipo de unas
-            40 personas entre diseño, fabricación y obra.
+            40 personas entre diseño, fabricación y obra, y llevamos{' '}
+            {PROYECTOS_TEXTO}.
           </p>
         </section>
 
@@ -69,7 +73,7 @@ export default function Nosotros() {
           <h2 className='text-2xl md:text-3xl font-bold text-primary'>
             Sienna en números
           </h2>
-          <dl className='grid grid-cols-1 sm:grid-cols-3 gap-6'>
+          <dl className='grid grid-cols-2 md:grid-cols-4 gap-6'>
             {numeros.map((n) => (
               <div
                 key={n.texto}

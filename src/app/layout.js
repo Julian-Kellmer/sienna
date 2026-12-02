@@ -8,6 +8,7 @@ import StructuredData from './components/StructuredData'
 import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
+  PROYECTOS_TEXTO,
   SITE_NAME,
   SITE_URL,
 } from './utils/site'
@@ -23,7 +24,7 @@ export const metadata = {
     default: 'Casas modulares en Argentina | Sienna Modular',
     template: '%s | Sienna Modular',
   },
-  description: `Diseñamos y fabricamos casas modulares premium en nuestra planta y las instalamos en todo el país. Fabricación en ${PLAZO_FABRICACION}, montaje en obra en ${PLAZO_MONTAJE} y precio cerrado desde la firma.`,
+  description: `Diseñamos y fabricamos casas modulares premium en nuestra planta y las instalamos en todo el país: ${PROYECTOS_TEXTO}. Fabricación en ${PLAZO_FABRICACION}, montaje en obra en ${PLAZO_MONTAJE} y precio cerrado desde la firma.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',

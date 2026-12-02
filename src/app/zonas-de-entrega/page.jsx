@@ -1,5 +1,10 @@
 import ContactButton from '../components/Reusables/ContactButton'
-import { PLAZO_FABRICACION, PLAZO_MONTAJE, ZONAS } from '../utils/site'
+import {
+  PLAZO_FABRICACION,
+  PLAZO_MONTAJE,
+  PROYECTOS_TEXTO,
+  ZONAS,
+} from '../utils/site'
 
 export const metadata = {
   title: 'Zonas de entrega de casas modulares',
@@ -27,6 +32,10 @@ export default function ZonasDeEntrega() {
           <h2 className='text-2xl md:text-3xl font-bold text-primary'>
             Dónde ya instalamos casas
           </h2>
+          <p className='font-Gotham-light text-primary/80 leading-relaxed max-w-3xl'>
+            Llevamos {PROYECTOS_TEXTO}. Estas son algunas de las zonas donde ya
+            hay casas Sienna:
+          </p>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
             {ZONAS.map((zona) => (
               <div

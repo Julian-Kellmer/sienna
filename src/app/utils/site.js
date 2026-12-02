@@ -9,7 +9,10 @@ export const SITE_NAME = 'Sienna Modular'
 export const PLAZO_FABRICACION = '60 a 90 días'
 export const PLAZO_MONTAJE = 'unos 5 días'
 
-export const PROYECTOS_REALIZADOS = 78
+// Cifra pública de proyectos: la misma que publicó la prensa ("más de 50").
+// Usarla igual en todo el sitio para que buscadores e IA lean un solo dato.
+export const PROYECTOS_REALIZADOS = 50
+export const PROYECTOS_TEXTO = `más de ${PROYECTOS_REALIZADOS} proyectos`
 
 export const PRENSA = [
   {

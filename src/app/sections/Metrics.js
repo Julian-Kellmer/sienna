@@ -56,7 +56,7 @@ const Metrics = () => {
           number={PROYECTOS_REALIZADOS}
           description='Proyectos realizados'
           animationDelay='0.6s'
-          suffix=','
+          suffix='+'
         />
 
         <CardNumber
