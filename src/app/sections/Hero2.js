@@ -4,6 +4,7 @@ import ContactButton from '../components/Reusables/ContactButton'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import Image from 'next/image'
+import { PLAZO_FABRICACION } from '../utils/site'
 
 const WaveText = ({ text, className = '', delay = 0, noWrap = false }) => {
   const [isVisible, setIsVisible] = useState(false)
@@ -137,13 +138,12 @@ const Hero2 = () => {
           <div className='col-span-full md:col-start-2 md:col-span-10 flex flex-col gap-6 md:gap-8 mt-24'>
             <h1 className='text-mobile-title sm:text-tablet-title lg:text-web-title font-bold text-primary tracking-tighter leading-none'>
               <WaveText
-                text='Redefinimos la experiencia '
+                text='Redefinimos la construcción: '
                 className=''
                 delay={0}
-                noWrap={true}
               />
               <WaveText
-                text='de la construcción.'
+                text={`tu casa lista en ${PLAZO_FABRICACION}.`}
                 className='text-primary/50'
                 delay={0.96}
               />
