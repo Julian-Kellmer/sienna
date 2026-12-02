@@ -3,7 +3,6 @@ import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
   PRENSA,
-  PROYECTOS_REALIZADOS,
   SHOWROOM,
   ZONAS,
 } from '../utils/site'
@@ -15,7 +14,6 @@ export const metadata = {
 }
 
 const numeros = [
-  { valor: PROYECTOS_REALIZADOS, texto: 'proyectos realizados' },
   { valor: '40', texto: 'personas en el equipo' },
   { valor: '2021', texto: 'año en que empezamos' },
   { valor: ZONAS.length, texto: 'provincias con obras' },
@@ -71,7 +69,7 @@ export default function Nosotros() {
           <h2 className='text-2xl md:text-3xl font-bold text-primary'>
             Sienna en números
           </h2>
-          <dl className='grid grid-cols-2 md:grid-cols-4 gap-6'>
+          <dl className='grid grid-cols-1 sm:grid-cols-3 gap-6'>
             {numeros.map((n) => (
               <div
                 key={n.texto}
