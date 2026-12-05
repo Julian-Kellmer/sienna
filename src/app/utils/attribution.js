@@ -38,14 +38,23 @@ const hostOf = (url) => {
   }
 }
 
+// utm_medium que indican un anuncio pago. fbclid solo no alcanza: Facebook e
+// Instagram lo agregan también a los links orgánicos.
+const PAID_MEDIUM = /^(cpc|ppc|paid|paid[-_]?social|paidsocial|ads?|display|sem)$/i
+
 export const channelFromTouch = (touch) => {
   if (!touch) return 'web'
   const source = (touch.utm_source || '').toLowerCase()
+  if (touch.gclid) return 'pauta-google'
+  if (PAID_MEDIUM.test(touch.utm_medium || '')) {
+    if (/google|bing|adwords/.test(source)) return 'pauta-google'
+    if (/facebook|instagram|meta|^fb$|^ig$/.test(source)) return 'pauta-meta'
+    return 'pauta-otra'
+  }
   if (source) {
     const match = REFERRER_CHANNELS.find(([re]) => re.test(source))
     return match ? match[1] : source.replace(/[^a-z0-9_-]/g, '').slice(0, 24)
   }
-  if (touch.gclid) return 'google-ads'
   if (touch.fbclid) return 'facebook'
   const host = hostOf(touch.referrer)
   if (!host || host.endsWith('siennamodular.com.ar')) return 'directo'
