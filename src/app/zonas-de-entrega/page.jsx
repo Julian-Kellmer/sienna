@@ -9,7 +9,7 @@ import {
 export const metadata = {
   title: 'Zonas de entrega de casas modulares',
   description:
-    'Sienna Modular fabrica en Buenos Aires e instala casas modulares en todo el país. Obras en Bariloche, Dina Huapi, San Martín de los Andes, Capilla del Señor y Luján de Cuyo.',
+    'Sienna Modular fabrica en planta propia e instala casas modulares en todo el país. Obras en Bariloche, Dina Huapi, San Martín de los Andes, Capilla del Señor y Luján de Cuyo.',
   alternates: { canonical: '/zonas-de-entrega' },
 }
 
@@ -22,7 +22,7 @@ export default function ZonasDeEntrega() {
             Zonas de entrega de casas modulares Sienna
           </h1>
           <p className='font-Gotham-light text-lg text-primary/80 leading-relaxed'>
-            Fabricamos en Buenos Aires y llevamos las casas en camión a todo el
+            Fabricamos en planta propia y llevamos las casas en camión a todo el
             país. La fabricación lleva de {PLAZO_FABRICACION} y el montaje en el
             terreno, {PLAZO_MONTAJE}.
           </p>
