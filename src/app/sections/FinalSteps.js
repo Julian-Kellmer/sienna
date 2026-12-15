@@ -1,5 +1,6 @@
 import React from 'react'
 import GlassCard from '../components/GlassCard'
+import { EncabezadoSeccion } from '../components/Plano'
 
 const pasos = [
   {
@@ -58,48 +59,45 @@ const pasos = [
 
 const FinalSteps = () => {
   return (
-    <section
-      id='pasos'
-      className='bg-secondary w-full flex flex-col gap-12 md:gap-16 px-4 lg:px-16 py-12 md:py-12'>
-      {/* Título */}
-      <div className='layout-wrap'>
-        <div className='layout-grid'>
-          <div className='col-span-4 md:col-span-10'>
-            <h2 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
-              Un proceso claro para <br />
-              <span className='text-primary/75'>desarrollar tu proyecto</span>
-            </h2>
-          </div>
-        </div>
-      </div>
+    <section id='pasos' className='bg-secondary layout-wrap py-16 md:py-24'>
+      <div className='layout-grid'>
+        <div className='col-span-full md:col-start-2 md:col-span-10 flex flex-col gap-12 md:gap-16'>
+          {/* Título (Figma: Propuesta · Home v2 › Proceso) */}
+          <EncabezadoSeccion
+            volanta='Cómo trabajamos'
+            titulo={
+              <>
+                Un proceso claro para <br className='hidden md:block' />
+                desarrollar tu proyecto.
+              </>
+            }
+            descripcion='Siete pasos, desde la primera reunión hasta la entrega llave en mano. Sabés en cada momento qué sigue y cuánto pagás.'
+          />
 
-      {/* Primera Fila: Items 1-4 */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
-        {pasos.slice(0, 4).map((paso) => (
-          <div
-            key={paso.numero}
-            className='w-full'>
-            <GlassCard {...paso} />
-          </div>
-        ))}
-      </div>
+          <div className='flex flex-col gap-6'>
+            {/* Primera fila: pasos 1-4 */}
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
+              {pasos.slice(0, 4).map((paso) => (
+                <div key={paso.numero} className='w-full'>
+                  <GlassCard {...paso} />
+                </div>
+              ))}
+            </div>
 
-      {/* Segunda Fila: Items 5-7 + Texto */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
-        {pasos.slice(4, 7).map((paso) => (
-          <div
-            key={paso.numero}
-            className='w-full'>
-            <GlassCard {...paso} />
-          </div>
-        ))}
+            {/* Segunda fila: pasos 5-7 + cierre */}
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
+              {pasos.slice(4, 7).map((paso) => (
+                <div key={paso.numero} className='w-full'>
+                  <GlassCard {...paso} />
+                </div>
+              ))}
 
-        {/* Texto final donde estaría el item 8 */}
-        <div className='w-full flex items-center justify-center p-8 md:p-12 '>
-          <div className='text-left'>
-            <h3 className='text-2xl md:text-3xl lg:text-4xl font-bold text-primary leading-tight'>
-              Con entrega llave en mano, tu proyecto está listo para habitar
-            </h3>
+              <div className='w-full flex items-center px-0 py-8 md:px-8'>
+                <p className='font-medium text-[26px] leading-8 md:text-4xl md:leading-[44px] tracking-[-0.01em] text-primary'>
+                  Con entrega llave en mano, tu proyecto está listo para habitar
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -3,15 +3,16 @@ import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
   PRENSA,
+  PROVINCIAS_CON_OBRAS,
+  PROVINCIAS_TEXTO,
   PROYECTOS_REALIZADOS,
   PROYECTOS_TEXTO,
   SHOWROOM,
-  ZONAS,
 } from '../utils/site'
 
 export const metadata = {
   title: 'Nosotros: quiénes somos y cómo trabajamos',
-  description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina: ${PROYECTOS_TEXTO} en 4 provincias. Fabricación en ${PLAZO_FABRICACION}, montaje en ${PLAZO_MONTAJE} y precio cerrado desde la firma. Showroom en ${SHOWROOM.localidad}.`,
+  description: `Sienna Modular diseña, fabrica e instala casas modulares premium en Argentina: ${PROYECTOS_TEXTO} en ${PROVINCIAS_TEXTO}. Fabricación en ${PLAZO_FABRICACION}, montaje en ${PLAZO_MONTAJE} y precio cerrado desde la firma. Showroom en ${SHOWROOM.localidad}.`,
   alternates: { canonical: '/nosotros' },
 }
 
@@ -19,7 +20,7 @@ const numeros = [
   { valor: PROYECTOS_REALIZADOS, texto: 'proyectos realizados' },
   { valor: '40', texto: 'personas en el equipo' },
   { valor: '2021', texto: 'año en que empezamos' },
-  { valor: ZONAS.length, texto: 'provincias con obras' },
+  { valor: `+${PROVINCIAS_CON_OBRAS}`, texto: 'provincias con obras' },
 ]
 
 const comoTrabajamos = [

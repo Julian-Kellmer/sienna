@@ -52,6 +52,8 @@
 
   --color-primary: #4c4449;
   --color-secondary: #e0ded6;
+  /* Texto de títulos (Figma: text/strong) */
+  --color-strong: #262325;
 
   --font-book: 'Gotham-book';
   --font-medium: 'Gotham-medium';

@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const RollingNumber = ({
   number = 0,
+  prefix = '',
   suffix = '',
   containerClassName = '',
   itemHeightClassName = 'h-[6rem]',
@@ -76,6 +77,7 @@ const RollingNumber = ({
       <div
         ref={containerRef}
         className={`flex items-center ${containerClassName}`}>
+        {prefix && <span className={`${textClassName} mr-1`}>{prefix}</span>}
         <span
           className={`flex items-center tracking-tight ${itemHeightClassName} ${textClassName}`}>
           {number}
@@ -89,6 +91,7 @@ const RollingNumber = ({
     <div
       ref={containerRef}
       className={`flex items-center ${containerClassName}`}>
+      {prefix && <span className={`${textClassName} mr-1`}>{prefix}</span>}
       {finalDigits.map((digit, index) => (
         <div
           key={index}

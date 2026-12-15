@@ -1,104 +1,79 @@
 'use client'
 import React, { useEffect, useRef } from 'react'
 import info from '../mockdata/whyus'
-import ContactButton from '../components/Reusables/ContactButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { DivisorPlano, EncabezadoSeccion } from '../components/Plano'
+
+// Beneficios en grilla de 3 columnas, filas separadas por divisores de plano
+// (Figma: Propuesta · Home v2 › Por qué elegirnos).
+const filas = []
+for (let i = 0; i < info.length; i += 3) filas.push(info.slice(i, i + 3))
 
 const WhyUs = () => {
-  const containerRef = useRef(null)
-  const leftColRef = useRef(null)
-  const rightColRef = useRef(null)
-  const infoblockref = useRef([])
+  const filasRef = useRef([])
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
-
-    // Only apply animation on desktop
-    const mm = gsap.matchMedia()
-
-    mm.add('(min-width: 768px)', () => {
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top top',
-        end: 'bottom 40%',
-        pin: leftColRef.current,
-        pinSpacing: false,
+    const ctx = gsap.context(() => {
+      filasRef.current.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 85%' },
+          },
+        )
       })
     })
-
-    // Animate info blocks on scroll
-    infoblockref.current.forEach((el, index) => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 85%', // Starts when top of element hits 85% of viewport height
-            toggleActions: 'play none none reverse',
-          },
-        },
-      )
-    })
-
-    return () => mm.revert()
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section
-      id='nosotros'
-      ref={containerRef}
-      className='whyUs layout-wrap relative py-12 md:pt-24 '>
-      <div className='layout-grid h-full items-start'>
-        {/* Left Column - Pinned */}
-        <div
-          ref={leftColRef}
-          className='col-span-4 md:col-start-2 md:col-span-5 flex flex-col justify-center relative'>
-          <div className='flex flex-col gap-6 md:gap-8 pr-4 md:pr-12'>
-            <h2 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
-              Por qué elegirnos es la <br />
-              <span className='text-primary/75'> mejor opción</span>
-            </h2>
-            <p className='font-Gotham-light text-mobile-body text-primary/80'>
-              En SIENNA nuestra prioridad siempre sos vos.
-            </p>
-            {/* <div className='flex'>
-              <ContactButton
-                light={false}
-                calendly={true}
-                text='Agenda tu reunión'
-              />
-            </div> */}
-          </div>
-        </div>
+    <section id='nosotros' className='layout-wrap py-16 md:py-24'>
+      <div className='layout-grid'>
+        <div className='col-span-full md:col-start-2 md:col-span-10 flex flex-col gap-12 md:gap-16'>
+          <EncabezadoSeccion
+            volanta='Por qué SIENNA'
+            titulo={
+              <>
+                Por qué elegirnos es <br className='hidden md:block' />
+                la mejor opción.
+              </>
+            }
+            descripcion='En SIENNA nuestra prioridad siempre sos vos. Diseñamos, fabricamos e instalamos cada casa con el mismo estándar de calidad.'
+          />
 
-        {/* Right Column - Scrollable List */}
-        <div
-          ref={rightColRef}
-          className='col-span-4 md:col-start-7 md:col-span-5 flex flex-col  gap-8 '>
-          {info.map((item, index) => (
-            <div
-              ref={(el) => (infoblockref.current[index] = el)}
-              key={index}
-              className='flex flex-col gap-4 border-b border-black/10 last:border-b-0 justify-start py-4'>
-              <img
-                className=' w-8 h-8 md:w-12 md:h-12 '
-                src={item.icon}
-                alt=''
-              />
-              <h3 className='text-xl md:text-2xl font-bold font-Primary text-primary'>
-                {item.title}
-              </h3>
-              <p className='text-sm md:text-base font-Gotham-light text-primary/80 leading-relaxed'>
-                {item.subtitle}
-              </p>
-            </div>
-          ))}
+          <div className='flex flex-col'>
+            {filas.map((fila, f) => (
+              <React.Fragment key={f}>
+                <DivisorPlano />
+                <div
+                  ref={(el) => (filasRef.current[f] = el)}
+                  className='grid grid-cols-1 md:grid-cols-3 md:gap-8'>
+                  {fila.map((item, i) => (
+                    <div key={item.title}>
+                      {i > 0 && <DivisorPlano className='md:hidden' />}
+                      <div className='flex flex-col gap-3 py-8 md:pr-8'>
+                        <img className='w-8 h-8 mb-5' src={item.icon} alt='' />
+                        <h3 className='font-medium text-lg leading-7 tracking-[-0.01em] text-strong'>
+                          {item.title}
+                        </h3>
+                        <p className='font-Gotham-light text-base leading-[26px] text-primary/80'>
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </React.Fragment>
+            ))}
+            <DivisorPlano />
+          </div>
         </div>
       </div>
     </section>

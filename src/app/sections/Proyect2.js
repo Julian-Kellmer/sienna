@@ -5,7 +5,8 @@ import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
-import BrochureButton from '../components/Reusables/BrochureButton'
+import ContactButton from '../components/Reusables/ContactButton'
+import { EncabezadoSeccion } from '../components/Plano'
 import proyectos from '../mockdata/proyectos'
 import { cld } from '../utils/cloudinary' // <-- ajustá si tu path es otro
 
@@ -162,21 +163,33 @@ const Proyect2 = () => {
   return (
     <section id="proyectos">
       <div className="flex flex-col">
-        {/* Títulos */}
-        <div className="layout-wrap mb-12">
+        {/* Títulos (Figma: Propuesta · Home v2 › Proyectos) */}
+        <div className="layout-wrap pt-16 md:pt-24">
           <div className="layout-grid">
-            <div className="col-span-4 md:col-start-2 md:col-span-10 pt-16 pb-8 gap-8 flex flex-col">
-              <h2 className="title font-bold tracking-tight text-primary leading-none text-mobile-title md:text-tablet-title lg:text-[3em]">
-                Nuestros últimos <span className="text-primary/50">Proyectos</span>
-              </h2>
+            <div className="col-span-4 md:col-start-2 md:col-span-10 pb-8 gap-8 flex flex-col">
+              <EncabezadoSeccion
+                volanta="Proyectos"
+                titulo={
+                  <>
+                    Nuestros últimos <br className="hidden md:block" />
+                    proyectos.
+                  </>
+                }
+                descripcion="Viviendas y espacios comerciales fabricados en nuestra planta e instalados en distintas provincias."
+              />
               <div className="flex justify-start">
-                <BrochureButton text="Descarga nuestro brochure" light={false} />
+                <ContactButton
+                  light={false}
+                  capitalize={false}
+                  text="Preguntar por modelo personalizado"
+                  message="Hola, quiero consultar por un modelo personalizado de SIENNA MODULAR."
+                />
               </div>
             </div>
 
             {/* Filtros */}
-            <div className="col-span-4 md:col-start-2 md:col-span-10 pb-8">
-              <div className="flex flex-wrap gap-4">
+            <div className="col-span-4 md:col-start-2 md:col-span-10 pb-4">
+              <div className="flex flex-wrap gap-3">
                 {FILTERS.map((f) => (
                   <button
                     key={f.value}
@@ -228,13 +241,10 @@ const Proyect2 = () => {
                         </div>
                       </Link>
 
-                      <div className="flex items-center justify-between px-1">
-                        <div>
-                          <h2 className="font-Gotham-medium text-2xl text-primary font-bold">
-                            Modelo SIENNA {project.nombre}
-                          </h2>
-                          
-                        </div>
+                      <div className="w-full flex flex-col gap-2 px-1">
+                        <h3 className="font-medium text-2xl leading-8 tracking-[-0.01em] text-primary">
+                          Modelo SIENNA {project.nombre}
+                        </h3>
                       </div>
                     </div>
                   )
@@ -307,14 +317,11 @@ const Proyect2 = () => {
                       </div>
                     </Link>
 
-                    <div className="w-full flex items-center justify-between mt-2">
-                      <div>
-                        <h2 className="font-Gotham-medium text-2xl text-primary font-bold">
+                    <div className="w-full flex flex-col gap-2 mt-2">
+                        <h3 className="font-medium text-2xl leading-8 tracking-[-0.01em] text-primary">
                           Modelo SIENNA {project.nombre}
-                        </h2>
-
+                        </h3>
                       </div>
-                    </div>
                   </div>
                 )
               })}

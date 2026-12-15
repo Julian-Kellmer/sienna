@@ -3,7 +3,18 @@ import React from 'react'
 import { calendlyUtm, openWhatsApp } from '../../utils/attribution'
 import { CALENDLY_URL, WHATSAPP_PHONE } from '../../utils/site'
 
-const ContactButton = ({ text, className = '', light = true, calendly }) => {
+// variant 'esquinas' (por defecto): borde punteado con esquinas.
+// variant 'relleno': botón oscuro de cierre, uno por pantalla como máximo.
+// message: texto inicial de WhatsApp (cuando no abre Calendly).
+const ContactButton = ({
+  text,
+  className = '',
+  light = true,
+  calendly,
+  variant = 'esquinas',
+  message = 'Hola, me gustaría recibir más información de SIENNA MODULAR.',
+  capitalize = true,
+}) => {
   // When light=true: secondary colors (for dark backgrounds)
   // When light=false: primary colors (for light backgrounds)
   const borderColor = light ? 'border-secondary' : 'border-primary'
@@ -56,11 +67,18 @@ const ContactButton = ({ text, className = '', light = true, calendly }) => {
         window.open(CALENDLY_URL, '_blank')
       }
     } else {
-      openWhatsApp(
-        WHATSAPP_PHONE,
-        'Hola, me gustaría recibir más información de SIENNA MODULAR.',
-      )
+      openWhatsApp(WHATSAPP_PHONE, message)
     }
+  }
+
+  if (variant === 'relleno') {
+    return (
+      <button
+        onClick={handleClick}
+        className={`bg-primary text-white font-book text-lg leading-[29px] px-8 py-3.5 rounded-full shadow-[0_4px_6px_rgba(0,0,0,0.15)] transition-all duration-300 hover:bg-primary/90 hover:scale-105 ${className}`}>
+        {text}
+      </button>
+    )
   }
 
   return (
@@ -92,7 +110,7 @@ const ContactButton = ({ text, className = '', light = true, calendly }) => {
 
       {/* Button Text */}
       <span
-        className={`font-Gotham-medium text-sm ${textColor} capitalize tracking-wide`}>
+        className={`font-Gotham-medium text-sm ${textColor} ${capitalize ? 'capitalize' : ''} tracking-wide`}>
         {text}
       </span>
     </button>

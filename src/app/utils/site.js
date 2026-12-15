@@ -15,6 +15,11 @@ export const PLAZO_MONTAJE = 'unos 5 días'
 export const PROYECTOS_REALIZADOS = 78
 export const PROYECTOS_TEXTO = `${PROYECTOS_REALIZADOS} proyectos`
 
+// Provincias con obras. ZONAS lista solo algunas; este es el total que se
+// muestra en métricas, Nosotros y datos estructurados.
+export const PROVINCIAS_CON_OBRAS = 5
+export const PROVINCIAS_TEXTO = `más de ${PROVINCIAS_CON_OBRAS} provincias`
+
 export const PRENSA = [
   {
     medio: 'Diario Río Negro',

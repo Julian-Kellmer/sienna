@@ -4,7 +4,7 @@ import BrandsMarquee from '../components/Reusables/BrandsMarquee'
 import { CardNumber } from '../components/Reusables/CardNumeber'
 import { Associates } from './Asociates'
 import ContactButton from '../components/Reusables/ContactButton'
-import { PROYECTOS_REALIZADOS } from '../utils/site'
+import { PROVINCIAS_CON_OBRAS, PROYECTOS_REALIZADOS } from '../utils/site'
 
 const Metrics = () => {
   return (
@@ -24,11 +24,7 @@ const Metrics = () => {
               light={false}
               calendly={true}
             />
-            <ContactButton
-              text='Contactanos'
-              light={false}
-              calendly={false}
-            />
+            <ContactButton text='Contactanos' light={false} calendly={false} />
           </div>
         </div>
 
@@ -45,34 +41,44 @@ const Metrics = () => {
             ejecución y la entrega final, garantizamos consistencia,
             cumplimiento de plazos y terminaciones acordes a lo proyectado.
           </p>
-          
         </div>
 
         {/* Bottom: Associates Title */}
       </div>
-      <div className='flex flex-col md:flex-row md:flex-wrap gap-6 justify-end md:px-16 px-6'>
-        <CardNumber
-          title='Producción'
-          number={PROYECTOS_REALIZADOS}
-          description='Proyectos realizados'
-          animationDelay='0.6s'
-        />
+      {/* Alineadas con la columna de texto de arriba, no contra el borde */}
+      <div className='layout-grid'>
+        <div className='col-span-full md:col-start-2 md:col-span-10 flex flex-col md:flex-row md:flex-wrap gap-6 md:justify-end px-4 md:px-0'>
+          <CardNumber
+            title='Producción'
+            number={PROYECTOS_REALIZADOS}
+            description='Proyectos realizados'
+            animationDelay='0.6s'
+          />
 
-        <CardNumber
-          title='Velocidad'
-          number={90}
-          description='Días entrega Pactada'
-          animationDelay='1.2s'
-          suffix='días'
-        />
+          <CardNumber
+            title='Velocidad'
+            number={90}
+            description='Días entrega Pactada'
+            animationDelay='1.2s'
+            suffix='días'
+          />
 
-        {/* <CardNumber
+          <CardNumber
+            title='Alcance'
+            prefix='+'
+            number={PROVINCIAS_CON_OBRAS}
+            description='Provincias con obras'
+            animationDelay='1.8s'
+          />
+
+          {/* <CardNumber
           title='Impact'
           number={95}
           suffix='%'
           description='Tasa de eficiencia en fabricación y gestión de calidad'
           animationDelay='1.8s'
         /> */}
+        </div>
       </div>
       <div className='col-span-full  flex flex-col '>
         <Associates />

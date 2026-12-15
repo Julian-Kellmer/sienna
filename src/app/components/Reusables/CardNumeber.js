@@ -5,6 +5,7 @@ export const CardNumber = ({
   number,
   description,
   animationDelay = '0.6s',
+  prefix = '',
   suffix = '',
 }) => {
   return (
@@ -17,6 +18,7 @@ export const CardNumber = ({
       <div className='mb-3'>
         <RollingNumber
           number={number}
+          prefix={prefix}
           suffix={suffix}
           textClassName='font-[900] leading-none tracking-tight text-[4.5rem] md:text-[5rem] lg:text-[6rem]'
           itemHeightClassName='h-[4.5rem] md:h-[5rem] lg:h-[6rem]'
