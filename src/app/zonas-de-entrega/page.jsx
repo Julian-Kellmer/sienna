@@ -37,27 +37,29 @@ export default function ZonasDeEntrega() {
         </header>
       </div>
 
-      <MapaObras />
-
-      <div className='layout-wrap layout-grid py-16 md:py-24'>
-        <section className='col-span-full md:col-start-2 md:col-span-8 flex flex-col gap-4'>
-          <h2 className='text-2xl md:text-3xl font-bold text-primary'>
-            ¿Tu terreno está en otra provincia?
+      <MapaObras>
+        {/* Cierre: caja clara dentro del fondo oscuro, mismo estilo que el
+            cierre de la comparación en la home */}
+        <div className='bg-secondary flex flex-col items-center gap-5 text-center px-6 py-12 md:p-16'>
+          <h2 className='font-medium text-[26px] leading-8 md:text-4xl md:leading-[44px] tracking-[-0.01em] text-strong'>
+            ¿Tu terreno está en{' '}
+            <span className='text-primary/50'>otra provincia</span>?
           </h2>
-          <p className='font-Gotham-light text-primary/80 leading-relaxed'>
+          <p className='font-Gotham-light text-base leading-[26px] text-primary/80 max-w-[560px]'>
             Escribinos con la ubicación del terreno y te decimos cómo llegamos y
             cuánto suma la logística.
           </p>
-          <div className='flex flex-wrap gap-4 mt-2'>
-            <ContactButton text='Contactanos' light={false} calendly={false} />
+          <div className='flex flex-wrap items-center justify-center gap-4'>
+            <ContactButton variant='relleno' calendly text='Agendar reunión' />
             <ContactButton
-              text='Agendar reunión'
+              text='Escribinos'
               light={false}
-              calendly={true}
+              calendly={false}
+              message='Hola, quiero consultar por una casa SIENNA para un terreno en otra provincia.'
             />
           </div>
-        </section>
-      </div>
+        </div>
+      </MapaObras>
     </main>
   )
 }

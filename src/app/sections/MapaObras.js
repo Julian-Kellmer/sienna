@@ -41,7 +41,9 @@ const Flecha = ({ izquierda = false }) => (
   </svg>
 )
 
-const MapaObras = () => {
+// children: bloque opcional que va debajo del mapa, dentro del fondo oscuro
+// (por ejemplo el cierre con llamados a la acción).
+const MapaObras = ({ children }) => {
   const [activa, setActiva] = useState(0)
   const zona = zonasEnMapa[activa]
   const total = zonasEnMapa.length
@@ -190,6 +192,12 @@ const MapaObras = () => {
             </div>
           </div>
         </div>
+
+        {children && (
+          <div className='col-span-full md:col-start-2 md:col-span-10 mt-4 md:mt-12'>
+            {children}
+          </div>
+        )}
       </div>
     </section>
   )
