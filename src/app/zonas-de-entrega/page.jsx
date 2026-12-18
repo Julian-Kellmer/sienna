@@ -1,4 +1,5 @@
 import ContactButton from '../components/Reusables/ContactButton'
+import MapaObras from '../sections/MapaObras'
 import {
   PLAZO_FABRICACION,
   PLAZO_MONTAJE,
@@ -14,9 +15,14 @@ export const metadata = {
 }
 
 export default function ZonasDeEntrega() {
+  // Todas las localidades con obras, en una oración (buscadores e IA la leen
+  // aunque el mapa muestre una zona por vez).
+  const localidades = ZONAS.flatMap((z) => z.localidades)
+  const listaLocalidades = `${localidades.slice(0, -1).join(', ')} y ${localidades.at(-1)}`
+
   return (
-    <main className='bg-secondary pt-32 pb-24'>
-      <div className='layout-wrap flex flex-col gap-16'>
+    <main className='bg-secondary pt-32'>
+      <div className='layout-wrap pb-16'>
         <header className='flex flex-col gap-6 max-w-3xl'>
           <h1 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
             Zonas de entrega de casas modulares Sienna
@@ -24,36 +30,15 @@ export default function ZonasDeEntrega() {
           <p className='font-Gotham-light text-lg text-primary/80 leading-relaxed'>
             Fabricamos en planta propia y llevamos las casas en camión a todo el
             país. La fabricación lleva de {PLAZO_FABRICACION} y el montaje en el
-            terreno, {PLAZO_MONTAJE}.
+            terreno, {PLAZO_MONTAJE}. Llevamos {PROYECTOS_TEXTO}, con casas en{' '}
+            {listaLocalidades}, entre otras localidades.
           </p>
         </header>
+      </div>
 
-        <section className='flex flex-col gap-6'>
-          <h2 className='text-2xl md:text-3xl font-bold text-primary'>
-            Dónde ya instalamos casas
-          </h2>
-          <p className='font-Gotham-light text-primary/80 leading-relaxed max-w-3xl'>
-            Llevamos {PROYECTOS_TEXTO}. Estas son algunas de las zonas donde ya
-            hay casas Sienna:
-          </p>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-            {ZONAS.map((zona) => (
-              <div
-                key={zona.provincia}
-                className='border border-dashed border-primary/40 p-6 flex flex-col gap-2'>
-                <h3 className='text-lg font-bold text-primary'>
-                  {zona.provincia}
-                </h3>
-                <ul className='font-Gotham-light text-primary/80 leading-relaxed list-disc pl-5'>
-                  {zona.obras.map((obra) => (
-                    <li key={obra}>{obra}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
+      <MapaObras />
 
+      <div className='layout-wrap py-16 md:py-24'>
         <section className='flex flex-col gap-4 max-w-3xl'>
           <h2 className='text-2xl md:text-3xl font-bold text-primary'>
             ¿Tu terreno está en otra provincia?
@@ -63,11 +48,7 @@ export default function ZonasDeEntrega() {
             cuánto suma la logística.
           </p>
           <div className='flex flex-wrap gap-4 mt-2'>
-            <ContactButton
-              text='Contactanos'
-              light={false}
-              calendly={false}
-            />
+            <ContactButton text='Contactanos' light={false} calendly={false} />
             <ContactButton
               text='Agendar reunión'
               light={false}

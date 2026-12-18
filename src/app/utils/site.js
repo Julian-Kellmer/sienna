@@ -49,12 +49,30 @@ export const SHOWROOM = {
   horario: 'lunes a viernes de 10 a 18 h',
 }
 
+// localidades: deben existir en LOCALIDADES de utils/mapaArgentina.js para
+// aparecer en el mapa de Zonas de entrega.
 export const ZONAS = [
   {
     provincia: 'Río Negro',
-    obras: ['Bariloche (sala VIP de Aeropuertos Argentina, Yakisugi Lodge)', 'Dina Huapi'],
+    obras: [
+      'Bariloche (sala VIP de Aeropuertos Argentina, Yakisugi Lodge)',
+      'Dina Huapi',
+    ],
+    localidades: ['Bariloche', 'Dina Huapi'],
   },
-  { provincia: 'Neuquén', obras: ['San Martín de los Andes'] },
-  { provincia: 'Buenos Aires', obras: ['Capilla del Señor'] },
-  { provincia: 'Mendoza', obras: ['Luján de Cuyo (desarrollo turístico)'] },
+  {
+    provincia: 'Neuquén',
+    obras: ['San Martín de los Andes'],
+    localidades: ['San Martín de los Andes'],
+  },
+  {
+    provincia: 'Buenos Aires',
+    obras: ['Capilla del Señor'],
+    localidades: ['Capilla del Señor'],
+  },
+  {
+    provincia: 'Mendoza',
+    obras: ['Luján de Cuyo (desarrollo turístico)'],
+    localidades: ['Luján de Cuyo'],
+  },
 ]
