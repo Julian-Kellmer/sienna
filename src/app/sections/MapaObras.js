@@ -1,17 +1,20 @@
 'use client'
 import React, { useState } from 'react'
-import { ZONAS } from '../utils/site'
 import {
   CONTORNO,
   LIMITES,
   LOCALIDADES,
   MAPA_ALTO,
   MAPA_ANCHO,
+  OBRAS,
 } from '../utils/mapaArgentina'
+import { PROYECTOS_REALIZADOS, ZONAS } from '../utils/site'
 import { DivisorPlano, MarcaPlano, Volanta } from '../components/Plano'
 
-// Mapa de obras: provincias con casas SIENNA, recorribles con las flechas o
-// tocando un punto. No muestra la fábrica (no publicamos su ubicación).
+// Mapa de obras: un punto por cada una de las obras SIENNA. Las obras
+// destacadas (ZONAS con localidades) se recorren con las flechas o tocando su
+// punto; el resto son puntos fijos. No muestra la fábrica (no publicamos su
+// ubicación).
 
 const zonasEnMapa = ZONAS.filter((z) =>
   (z.localidades || []).some((l) => LOCALIDADES[l]),
@@ -62,10 +65,9 @@ const MapaObras = () => {
             </span>
           </h2>
           <p className='font-Gotham-light text-base leading-[26px] text-white/60 max-w-[440px]'>
-            Fabricamos cada casa en planta propia y la llevamos en camión a
-            cualquier provincia. Mientras se fabrica, en el terreno se avanzan
-            las fundaciones y los servicios. Tocá un punto del mapa para ver las
-            obras de cada zona.
+            Llevamos {PROYECTOS_REALIZADOS} obras en el país. Fabricamos cada
+            casa en planta propia y la llevamos en camión a cualquier provincia.
+            Con las flechas recorrés algunas obras seleccionadas.
           </p>
 
           <div className='flex items-center gap-6 text-white'>
@@ -73,14 +75,14 @@ const MapaObras = () => {
               type='button'
               onClick={() => mover(-1)}
               aria-label='Zona anterior'
-              className='p-2 -m-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer'>
+              className='p-2 -m-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60 focus-visible:outline-offset-4'>
               <Flecha izquierda />
             </button>
             <button
               type='button'
               onClick={() => mover(1)}
               aria-label='Zona siguiente'
-              className='p-2 -m-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer'>
+              className='p-2 -m-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/60 focus-visible:outline-offset-4'>
               <Flecha />
             </button>
             <span className='font-book text-sm text-white/40 tabular-nums'>
@@ -117,7 +119,7 @@ const MapaObras = () => {
               viewBox={`0 0 ${MAPA_ANCHO} ${MAPA_ALTO}`}
               className='absolute inset-0 w-full h-full overflow-visible'
               role='img'
-              aria-label='Mapa de Argentina con las localidades donde hay casas SIENNA'>
+              aria-label={`Mapa de Argentina con las ${PROYECTOS_REALIZADOS} obras de SIENNA`}>
               <path
                 d={LIMITES}
                 fill='none'
@@ -132,6 +134,16 @@ const MapaObras = () => {
                 strokeWidth='1'
                 vectorEffect='non-scaling-stroke'
               />
+              {/* Resto de las obras: puntos fijos, sin interacción */}
+              {OBRAS.map(([x, y], i) => (
+                <circle
+                  key={i}
+                  cx={x}
+                  cy={y}
+                  r='3'
+                  fill='rgba(255,255,255,0.5)'
+                />
+              ))}
             </svg>
 
             {/* Puntos: uno por localidad con obra */}

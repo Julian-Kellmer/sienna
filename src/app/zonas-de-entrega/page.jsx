@@ -22,8 +22,9 @@ export default function ZonasDeEntrega() {
 
   return (
     <main className='bg-secondary pt-32'>
-      <div className='layout-wrap pb-16'>
-        <header className='flex flex-col gap-6 max-w-3xl'>
+      {/* Mismo margen que el mapa: columna 2 de la grilla en desktop */}
+      <div className='layout-wrap layout-grid pb-16'>
+        <header className='col-span-full md:col-start-2 md:col-span-8 flex flex-col gap-6'>
           <h1 className='tracking-tighter leading-none text-mobile-title sm:text-tablet-title lg:text-[3em] font-bold text-primary'>
             Zonas de entrega de casas modulares Sienna
           </h1>
@@ -38,8 +39,8 @@ export default function ZonasDeEntrega() {
 
       <MapaObras />
 
-      <div className='layout-wrap py-16 md:py-24'>
-        <section className='flex flex-col gap-4 max-w-3xl'>
+      <div className='layout-wrap layout-grid py-16 md:py-24'>
+        <section className='col-span-full md:col-start-2 md:col-span-8 flex flex-col gap-4'>
           <h2 className='text-2xl md:text-3xl font-bold text-primary'>
             ¿Tu terreno está en otra provincia?
           </h2>
